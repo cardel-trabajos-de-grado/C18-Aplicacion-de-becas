@@ -14,11 +14,15 @@ BecasApp, aplicación para Android que busca convocatorias de becas y muestra ot
 
 ## De qué trata
 
-El trabajo desarrolla un sistema que recomienda y difunde convocatorias de becas para colombianos en áreas de ciencias de la computación. Este repositorio contiene la aplicación móvil. El servidor, donde están las becas y el cálculo de las recomendaciones, no está incluido.
+Quien busca una beca encuentra la información dispersa en muchos sitios. El trabajo desarrolla un sistema que analiza el perfil de cada persona y le recomienda convocatorias de pregrado y posgrado en ciencias de la computación, abiertas a colombianos.
+
+Según el documento, los textos se extrajeron de unas cincuenta fuentes con Beautiful Soup y se limpiaron con NLTK y spaCy. TF-IDF selecciona los treinta términos que mejor describen cada beca, y el sistema los compara con los intereses del usuario. Un modelo Word2Vec busca las becas relacionadas. Todo esto corre en un servidor Flask con PostgreSQL.
+
+Este repositorio contiene la aplicación móvil. El servidor, donde están las becas y el cálculo de las recomendaciones, no está incluido.
 
 ## Cómo funciona
 
-1. La persona se registra con sus datos, una contraseña y cinco temas de interés.
+1. La persona se registra con sus datos, una contraseña y entre tres y cinco temas de interés.
 2. La pantalla principal muestra una lista de becas. Otras dos permiten buscarlas por texto y ver las relacionadas.
 3. El detalle de una beca presenta el nombre, la descripción, el lugar, la entidad, el tipo de estudio y el enlace de la convocatoria.
 4. Desde el detalle se califica la beca.
@@ -58,6 +62,20 @@ Los pasos salen del código y no se volvieron a probar.
 3. Sincronizar Gradle y ejecutar la aplicación en un emulador o un teléfono.
 
 El registro, las búsquedas y las recomendaciones dependen del servidor. No se comprobó si la dirección de Heroku escrita en el código sigue activa.
+
+## Resultados
+
+El documento (capítulo 6) evalúa el sistema completo, con el servidor:
+
+| Prueba | Resultado |
+|---|---|
+| Exactitud promedio en cinco búsquedas hipotéticas | 85,8 % |
+| Precisión y exhaustividad en esas búsquedas | entre 60 % y 75 % |
+| Similitud entre las becas recomendadas a un usuario, con 20 usuarios | 0,728 |
+| Calificación de la aplicación, con 20 respuestas | 8,45 de 10 |
+| Calificación de las recomendaciones, con 20 respuestas | 8,65 de 10 |
+
+La similitud alta se debe a que la mayoría de las becas recopiladas son de maestría. Los autores informan además que el servidor gratuito de Heroku se demoraba o dejaba de responder cuando superaba su capacidad, y que algunas pantallas fallaban con el modo oscuro.
 
 ## Limitaciones
 
