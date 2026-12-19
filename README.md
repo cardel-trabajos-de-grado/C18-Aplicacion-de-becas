@@ -11,6 +11,7 @@ BecasApp, aplicación para Android que busca convocatorias de becas y muestra ot
 | Año | 2022 |
 | Repositorios del trabajo | [C18-Aplicacion-de-becas](https://github.com/cardel-trabajos-de-grado/C18-Aplicacion-de-becas): aplicación para Android |
 | Repositorio original | [Charly991221/Aplicacion-de-becas](https://github.com/Charly991221/Aplicacion-de-becas) |
+| Versión en línea | https://cardel-trabajos-de-grado.github.io/C18-becasapp-web/ |
 
 ## De qué trata
 
